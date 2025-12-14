@@ -1,0 +1,48 @@
+<div class="page-content d-flex flex-column">
+
+    <div class="position-display-area mb-3 text-center p-2 rounded-3">
+        <span class="fw-bold fs-6">
+            <i class="bi bi-geo-alt-fill"></i> Position: #{{roomService.poistion()}}
+        </span>
+    </div>
+
+    <div class="question-answer-wrapper mb-3 p-2 rounded-3">
+
+        <div class="card p-3 question-card shadow-sm border-0 mb-3"
+            [attr.data-timer]="roomService.timerSeconds()"
+            [style.--progress-width]="roomService.progressBarWidth()"
+            [style.--progress-animation]="roomService.progressBarAnimation()">
+            
+            <div class="timer-overlay-text">{{ roomService.timerSeconds() }}s</div>
+            
+            <div class="card-text text-center fw-bold fs-5 question-text text-primary">
+                {{ questionDisplay }}
+            </div>
+        </div>
+
+        <div class="card p-3 answer-card shadow-lg border-0">
+            <div class="card-text text-center fw-bold text-success fs-4 answer-text">
+                {{ answerDisplay }}
+            </div>
+        </div>
+    </div>
+
+    <h5 class="text-center mt-3 mb-2 fw-bolder">🎯 Your Ticket (Find the Answer!)</h5>
+    
+    <div class="ticket-area border rounded p-2">
+    @for (option of roomService.options(); track option.id) {
+        <div class="option" 
+            [class.active]="option.isActive" 
+            [class.locked]="option.isBlocked"
+            [class.wrong]="option.isWrong"
+            [class.correct]="option.isCorrect"
+            [class.selectedwhenanswerreveal]="option.isSelectedWhenAnswerReveal"
+            [class.long-answer]="option.answer.length > 15" 
+            (click)="roomService.toggleTicket(option.id)">
+            <div class="ticket-content-wrapper">
+                {{ option.answer }}
+            </div>
+        </div>
+    }
+    </div>
+</div>

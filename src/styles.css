@@ -1,1 +1,273 @@
-/* You can add global styles to this file, and also import other style files */
+/* Custom styles for a clean, modern look */
+body {
+    background-color: #f8f9fa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+.app-outer {
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 10px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+@media (min-width: 576px) {
+    .app-container {
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+    }
+}
+
+.page-content {
+    padding: 20px;
+    flex-grow: 1;
+    user-select: none; 
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+.form-card {
+    padding: 30px;
+    border-radius: 8px;
+}
+
+/* =========================================== */
+/* === POSITION DISPLAY STYLES               === */
+/* =========================================== */
+.position-display-area {
+    background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+    border: 1px solid #ced4da;
+    color: #495057;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================== */
+/* === PROGRESS BAR ANIMATION                === */
+/* =========================================== */
+@keyframes progress-animation {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0%;
+    }
+}
+
+/* =========================================== */
+/* === QUESTION/ANSWER AREA STYLES (UPDATED) === */
+/* =========================================== */
+.question-answer-wrapper {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+}
+
+/* Question Card */
+.question-card {
+    /* Required for absolute positioning of the pseudo-element (progress bar) */
+    position: relative; 
+    overflow: hidden; /* Ensures the progress bar stays within the card boundaries */
+
+    border-radius: 10px !important;
+    background: linear-gradient(145deg, #ffffff, #f0f0f0) !important;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15) !important;
+    padding: 15px !important;
+    
+    /* Variables for Angular binding (now used to control the ::before element) */
+    --progress-width: 100%;
+    --progress-animation: none;
+}
+
+/* Progress Bar as Question Card Background (Pseudo-element) */
+.question-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%; /* Covers the entire height of the card */
+    
+    /* Dynamically controlled by Angular binding to --progress-width */
+    width: var(--progress-width); 
+    
+    /* Cool Gradient Background for the progress bar */
+    background: linear-gradient(90deg, #a8dadc, #457b9d); 
+    
+    /* Make the background subtle */
+    opacity: 0.6;
+    z-index: 0;
+    transition: width 0.1s linear; /* Smooth transition instead of animation for Angular-controlled width updates */
+    
+    /* For animation based on roomService.progressBarAnimation() */
+    animation: var(--progress-animation);
+    animation-fill-mode: forwards;
+    animation-timing-function: linear;
+    animation-play-state: running;
+}
+
+/* Ensure Question Text sits above the progress bar background */
+.question-text {
+    position: relative; /* Brings text above the z-index:0 pseudo-element */
+    z-index: 1;
+    
+    min-height: 40px; 
+    max-height: 120px; 
+    overflow-y: auto; 
+    text-align: center;
+    margin: 0;
+    font-size: 1.1rem !important;
+    line-height: 1.4;
+    color: #495057 !important;
+}
+
+/* Timer text overlay for visibility */
+.timer-overlay-text {
+    position: absolute;
+    top: 5px; /* Adjust vertical position */
+    right: 15px; /* Adjust horizontal position */
+    z-index: 2; /* Ensure it's above the text and progress bar */
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #1d3557; /* Dark color for visibility */
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+
+/* Answer Card */
+.answer-card {
+    border-radius: 10px !important;
+    background: linear-gradient(45deg, #d4edda, #c3e6cb) !important; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25) !important;
+    padding: 15px !important;
+    border-left: 5px solid #198754 !important;
+}
+
+.answer-text {
+    min-height: 40px;
+    max-height: 80px; 
+    overflow-y: auto; 
+    text-align: center;
+    margin: 0;
+    font-size: 1.5rem !important;
+    color: #0f5132 !important;
+}
+
+
+/* ------------------------------------------- */
+/* --- TICKET BLOCK STYLES                   --- */
+/* ------------------------------------------- */
+
+/* Define the horizontal scrolling animation */
+@keyframes marquee-scroll {
+    0% { transform: translateX(0%); }
+    50% { transform: translateX(calc(-100% + 150px)); } 
+    100% { transform: translateX(0%); } 
+}
+
+
+/* --- Ticket Area Container --- */
+.ticket-area {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #f0f0f0;
+}
+
+/* --- MOBILE BREAKPOINT: Switch to 2 columns below 640px --- */
+@media (max-width: 640px) {
+    .ticket-area {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+}
+
+
+/* --- Ticket Block (The Rectangle) --- */
+.option {
+    height: 70px;
+    background-color: #e9ecef; 
+    border-radius: 8px;
+    display: flex;
+    align-items: center; 
+    justify-content: flex-start; 
+    overflow: hidden; 
+    padding: 5px; 
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    user-select: none; 
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+.option:active { transform: scale(0.98); }
+
+/* --- Content Wrapper (The Text inside tickets) --- */
+.ticket-content-wrapper {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #343a40;
+    white-space: nowrap; 
+    text-align: left;
+    width: auto;
+    padding-left: 5px;
+}
+
+/* --- Hover and Active States --- */
+.option:hover { background-color: #dee2e6; }
+.option.active {
+    background-color: #ffc107;
+    color: #212529; 
+    box-shadow: 0 4px 8px rgba(255, 193, 7, 0.4);
+}
+.option.active .ticket-content-wrapper { color: #212529; }
+.option.locked{
+    cursor: not-allowed;
+    background-color: #f0f0f0; 
+    opacity: 0.7;
+    border: 2px dashed #adb5bd; 
+    box-shadow: none;
+}
+.option.locked .ticket-content-wrapper { color: #6c757d; }
+.option.wrong {
+    background-color: #dc3545;
+    color: white; 
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.4);
+}
+.option.wrong .ticket-content-wrapper { color: white; }
+.option.correct {
+    background-color: #28a745;
+    cursor: not-allowed;
+    color: white; 
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.4);
+}
+.option.correct .ticket-content-wrapper { color: white; }
+.option.selectedwhenanswerreveal {
+    background-color: #17a2b8;
+    cursor: not-allowed;
+    color: white; 
+    box-shadow: 0 4px 8px rgba(23, 162, 184, 0.4);
+}
+.option.selectedwhenanswerreveal .ticket-content-wrapper { color: white; }
+
+
+/* --- Scrolling Effect for Long Content in Tickets --- */
+.option.long-answer { justify-content: flex-start; }
+
+.option.long-answer .ticket-content-wrapper {
+    display: inline-block; 
+    animation: marquee-scroll 20s linear infinite; 
+}

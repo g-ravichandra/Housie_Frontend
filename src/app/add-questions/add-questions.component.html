@@ -1,0 +1,74 @@
+<div class="page-content d-flex flex-column">
+  <div class="card p-4 shadow-sm">
+    <form [formGroup]="form" (ngSubmit)="onUpload()" novalidate>
+
+      <!-- CATEGORY FIELD -->
+      <div class="mb-3">
+        <label for="category" class="form-label">Category:</label>
+
+        <input
+          id="category"
+          type="text"
+          class="form-control"
+          placeholder="Enter category (e.g. Tollywood)"
+          formControlName="category"
+        />
+
+        @if (form.controls['category'].touched && form.controls['category'].invalid) {
+          <div class="text-danger mt-1 small">
+
+            @if (form.controls['category'].errors?.['required']) {
+              <div>Category is required.</div>
+            }
+
+            @if (form.controls['category'].errors?.['minlength']) {
+              <div>Category is too short.</div>
+            }
+
+          </div>
+        }
+      </div>
+
+      <!-- FILE INPUT -->
+      <div class="mb-3">
+        <label for="xlsx-file-input" class="form-label fw-bold">Select XLSX File</label>
+
+        <input
+          id="xlsx-file-input"
+          type="file"
+          class="form-control"
+          accept=".xlsx"
+          (change)="onFileSelected($event)"
+        />
+
+        @if (fileError) {
+          <div class="text-danger mt-1 small">{{ fileError }}</div>
+        }
+
+        @if (selectedFile) {
+          <div class="text-muted mt-1 small">Selected: {{ selectedFile.name }}</div>
+        }
+      </div>
+
+      <!-- BUTTON -->
+      <button
+        class="btn btn-success w-100"
+        type="submit"
+        [disabled]="form.invalid || !selectedFile || uploading"
+      >
+        @if (!uploading) { Upload }
+        @if (uploading) { Uploading... }
+      </button>
+
+    </form>
+
+    @if (message) {
+      <div class="alert alert-success mt-3">{{ message }}</div>
+    }
+
+    @if (error) {
+      <div class="alert alert-danger mt-3">{{ error }}</div>
+    }
+
+  </div>
+</div>

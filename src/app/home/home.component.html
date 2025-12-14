@@ -1,0 +1,11 @@
+<div class="page-content d-flex flex-column">
+    <h3 class="mb-4">Welcome {{user.name}}!</h3>
+    <div class="d-grid gap-3">
+        <button class="btn btn-primary btn-lg py-4 shadow-sm" (click)="navigatePage.emit('create-room-page')">
+            <i class="bi bi-plus-circle me-2"></i> Create Room
+        </button>
+        <button class="btn btn-outline-primary btn-lg py-4 shadow-sm" (click)="navigatePage.emit('join-room-page')">
+            <i class="bi bi-box-arrow-in-right me-2"></i> Join Room
+        </button>
+    </div>
+</div>

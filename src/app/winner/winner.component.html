@@ -1,0 +1,8 @@
+<div class="page-content d-flex flex-column">
+    <div class="text-center my-5">
+        <i class="bi bi-trophy-fill text-warning" style="font-size: 5rem;"></i>
+        <h1 class="mt-3 text-success">WINNER!</h1>
+        <h2 class="display-4 fw-bold text-primary">{{roomService.gameOver().winner}}</h2>
+        <button class="btn btn-primary mt-4" (click)="navigatePage.emit('home-page')">Return to Home</button>
+    </div>
+</div>

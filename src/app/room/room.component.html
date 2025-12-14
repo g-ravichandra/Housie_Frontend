@@ -1,0 +1,123 @@
+@switch (view) {
+@case ('create') {
+<div class="page-content d-flex flex-column">
+    <form [formGroup]="createRoomForm" (ngSubmit)="onCreateRoom()">
+        <div class="card p-4 shadow-sm">
+            <div class="mb-4">
+                <label for="category-select" class="form-label">Category Name:</label>
+                <select class="form-select" id="category-select" formControlName="categoryName">
+                    <option value="" disabled>Select category name</option>
+                    @for(category of categories; track category.id) {
+                    <option [value]="category.name">
+                        {{ category.name }}
+                    </option>
+                    }
+                </select>
+                @if(createRoomForm.get('categoryName')?.touched && createRoomForm.get('categoryName')?.invalid){
+                <div class="text-danger mt-1">
+                    Category is required.
+                </div>
+                }
+            </div>
+            <div class="mb-4">
+                <label for="player-limit" class="form-label">Player Limit:</label>
+                <input type="number" class="form-control" id="player-limit" [value]="5" min="2" max="10"
+                    formControlName="playerLimit">
+                 
+                @if(createRoomForm.get('playerLimit')?.touched && createRoomForm.get('playerLimit')?.invalid){
+                    <div class="text-danger mt-1">
+                        @if(createRoomForm.get('playerLimit')?.errors?.['required']){
+                            <div>Player limit is required.</div>
+                        }
+                        @if(createRoomForm.get('playerLimit')?.errors?.['min']){
+                            <div>Minimum 2 players required.</div>
+                        }
+                        @if(createRoomForm.get('playerLimit')?.errors?.['max']){
+                            <div class="">Maximum 10 players allowed.</div>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="mb-4">
+                <label for="question-limit" class="form-label">Number of Questions:</label>
+                <!-- noOfQuestions control is disabled in the TS form so input will be disabled automatically -->
+                <input type="number" class="form-control" id="question-limit" formControlName="noOfQuestions">
+            </div>
+            <div class="mb-4">
+                <label for="question-time-limit" class="form-label">Question time in Seconds:</label>
+                <input type="number" class="form-control" id="question-time-limit" [value]="20" min="10" max="30"
+                    formControlName="questionTimeInSecs">
+                @if(createRoomForm.get('questionTimeInSecs')?.touched && createRoomForm.get('questionTimeInSecs')?.invalid){
+                    @if (createRoomForm.get('questionTimeInSecs')?.errors?.['min']) {
+                    <div class="text-danger mt-1">
+                        Minimum 10 seconds required.
+                    </div>
+                    }
+                }
+            </div>
+            <div class="mb-4">
+                <label for="answer-time-limit" class="form-label">Answer time in Seconds:</label>
+                <input type="number" class="form-control" id="answer-time-limit" [value]="5" min="3" max="10"
+                    formControlName="answerTimeInSecs">
+                @if(createRoomForm.get('answerTimeInSecs')?.touched && createRoomForm.get('answerTimeInSecs')?.invalid){
+                    @if(createRoomForm.get('answerTimeInSecs')?.errors?.['min']){
+                        <div class="text-danger mt-1">
+                            Minimum 3 seconds required.
+                        </div>
+                    }
+                }
+            </div>
+            <div class="mb-4">
+                <label for="buffer-time-limit" class="form-label">Buffer time in Seconds:</label>
+                <input type="number" class="form-control" id="buffer-time-limit" [value]="3" min="2" max="5"
+                    formControlName="bufferTimeInSecs">
+                @if(createRoomForm.get('bufferTimeInSecs')?.touched && createRoomForm.get('bufferTimeInSecs')?.invalid){
+                    @if(createRoomForm.get('bufferTimeInSecs')?.errors?.['min']){
+                        <div class="text-danger mt-1">Minimum 2 seconds required.</div>
+                    }
+                }
+            </div>
+            <!-- Create button disabled if form invalid -->
+            <button class="btn btn-primary w-100" type="submit" [disabled]="createRoomForm.invalid">Create</button>
+        </div>
+    </form>
+</div>
+}
+@case ('join') {
+<div class="page-content d-flex flex-column">
+    <div class="card p-4 shadow-sm">
+        <form [formGroup]="joinRoomForm" (ngSubmit)="onJoinRoom()">
+            <div class="mb-4">
+                <label for="room-code" class="form-label">Room Code</label>
+                <input type="text" class="form-control" id="room-code" placeholder="Enter 6-digit room code"
+                    formControlName="roomCode">
+            </div>
+            <button class="btn btn-success w-100" type="submit">Join</button>
+        </form>
+    </div>
+</div>
+}
+@case ('lobby') {
+<div class="page-content d-flex flex-column">
+    <div class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label for="lobby-code" class="form-label">Room Code</label>
+            <input type="text" class="form-control" id="lobby-code" [value]="roomService.room().uniqueCode" disabled>
+        </div>
+        <div class="mb-4">
+            <label for="players-joined" class="form-label">Players Joined</label>
+            <input type="text" class="form-control" id="players-joined"
+                [value]="`${roomService.room().players.length}/${roomService.room().playerLimit}`" disabled>
+        </div>
+        {{user.username}}
+        @if (roomService.room().owner === user.username) {
+        <button class="btn btn-warning w-100 btn-lg" (click)="onStartGame()">Start Game</button>
+        }@else{
+        <div class="alert alert-info" role="alert">
+            Waiting for room host to start the game...
+        </div>
+        }
+    </div>
+</div>
+}
+}
